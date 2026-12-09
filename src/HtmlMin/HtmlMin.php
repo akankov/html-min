@@ -751,13 +751,11 @@ class HtmlMin implements HtmlMinInterface
                 self::collapseAttributeWhitespace(...),
                 $html,
             );
-            if ($htmlCleaned === null) {
-                $htmlCleaned = (string) preg_replace_callback(
-                    '#<([^/\s<>!]+)(?:\s+([^<>]*)\s*|\s*)(/?)>#',
-                    self::collapseAttributeWhitespace(...),
-                    $html,
-                );
-            }
+            $htmlCleaned ??= (string) preg_replace_callback(
+                '#<([^/\s<>!]+)(?:\s+([^<>]*)\s*|\s*)(/?)>#',
+                self::collapseAttributeWhitespace(...),
+                $html,
+            );
             $html = $htmlCleaned;
         }
 
