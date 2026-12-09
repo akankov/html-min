@@ -16,7 +16,9 @@ defaults:
 jobs:
   tests:
     name: PHP ${{ matrix.php }} tests
-    runs-on: ubuntu-latest
+    # Parser fixtures depend on libxml's HTML parsing and serialization.
+    # Ubuntu 26.04 changes those outputs on all supported PHP versions.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -104,7 +106,7 @@ jobs:
 
   coverage:
     name: Coverage & mutation testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
