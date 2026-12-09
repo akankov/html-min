@@ -223,7 +223,7 @@ class OptimizeAttributes implements DomObserver
         // -------------------------------------------------------------------------
 
         if ($sortHtmlAttributes) {
-            if (!$didChange && !$didRemoveAttribute && $attributesAreSorted && !$hasNamespacedAttribute) {
+            if (!$didChange && $attributesAreSorted && !$hasNamespacedAttribute) {
                 return;
             }
 
